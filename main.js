@@ -174,18 +174,40 @@ function tickHero(){
 }
 function updateHeroScroll(){
   const y=scrollY;
-  nav.classList.toggle('hide',y<innerHeight*.6);
+  const mOpen=mnav&&mnav.classList.contains('open');
+  nav.classList.toggle('hide',!mOpen&&y<innerHeight*.6);
   if(reduceHero||heroSlides.length<2)return;
   const maxScroll=Math.max(1,heroSec.offsetHeight-innerHeight);
   heroTarget=Math.max(0,Math.min(1,y/maxScroll));
   if(!heroRaf)heroRaf=requestAnimationFrame(tickHero);
+}
+// mobile nav drawer
+const navToggle=document.querySelector('.nav-toggle'),mnav=document.querySelector('.mnav');
+function closeMobileNav(){
+  if(!mnav||!navToggle)return;
+  mnav.classList.remove('open');mnav.setAttribute('aria-hidden','true');
+  navToggle.setAttribute('aria-expanded','false');
+  updateHeroScroll();
+}
+if(navToggle&&mnav){
+  navToggle.addEventListener('click',e=>{
+    e.stopPropagation();
+    const open=!mnav.classList.contains('open');
+    mnav.classList.toggle('open',open);mnav.setAttribute('aria-hidden',String(!open));
+    navToggle.setAttribute('aria-expanded',String(open));
+    if(open)nav.classList.remove('hide');
+  });
+  mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMobileNav));
+  document.addEventListener('click',e=>{if(mnav.classList.contains('open')&&!mnav.contains(e.target)&&!navToggle.contains(e.target))closeMobileNav()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&mnav.classList.contains('open'))closeMobileNav()});
+  addEventListener('resize',()=>{if(innerWidth>900)closeMobileNav()});
 }
 addEventListener('scroll',updateHeroScroll,{passive:true});
 addEventListener('resize',updateHeroScroll);
 if(!reduceHero&&heroSlides.length>1)renderHero(0);
 updateHeroScroll();
 // active link
-const links=[...document.querySelectorAll('.pill a')];
+const links=[...document.querySelectorAll('.pill a,.mnav a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -40% 0px',threshold:0});
 document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
 
@@ -208,7 +230,7 @@ slides=ORDER.map((k,i)=>{
   stage.appendChild(s);return s});
 let prevOff=[];
 function layout(){
-  const w=pc.clientWidth,narrow=w<800,step=narrow?w*.6:Math.min(w*.3,440),N=slides.length;
+  const w=pc.clientWidth,phone=w<540,narrow=w<800,step=phone?w*.76:(narrow?w*.6:Math.min(w*.3,440)),N=slides.length;
   slides.forEach((s,i)=>{
     let o=((i-active)%N+N)%N;if(o>N/2)o-=N;const a=Math.abs(o);
     if(prevOff[i]!==undefined&&Math.abs(o-prevOff[i])>N/2){s.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>s.style.transition=''))}
@@ -304,7 +326,7 @@ function ensureLightbox(){
     <button type="button" class="lb-close" aria-label="Close image">×</button>
     <button type="button" class="lb-nav lb-prev" aria-label="Previous image">←</button>
     <div class="lb-stage"><img class="lb-img" src="" alt="" draggable="false"></div>
-    <figcaption class="lb-cap"><b></b><span></span><em class="lb-hint">Click or scroll to zoom · Drag to pan</em></figcaption>
+    <figcaption class="lb-cap"><b></b><span></span><em class="lb-hint">${matchMedia('(pointer: coarse)').matches?'Tap to zoom · Swipe to browse':'Click or scroll to zoom · Drag to pan'}</em></figcaption>
     <button type="button" class="lb-nav lb-next" aria-label="Next image">→</button>`;
   const stageEl=lb.querySelector('.lb-stage'),img=lb.querySelector('.lb-img');
   lb.addEventListener('click',e=>{if(e.target===lb||e.target===stageEl)closeLightbox()});
@@ -334,9 +356,12 @@ function ensureLightbox(){
   const endDrag=e=>{
     if(!lbDrag)return;
     lbDrag=false;lb.classList.remove('panning');
+    const dx=e.clientX-lbSX,dy=e.clientY-lbSY;
     if(!lbMoved){
       if(lbScale<=1.01)zoomLightbox(2.35,e.clientX,e.clientY,true);
       else resetLightboxZoom(true);
+    }else if(lbScale<=1.01&&lbItems.length>1&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2){
+      stepLightbox(dx<0?1:-1);
     }
   };
   img.addEventListener('pointerup',endDrag);
@@ -835,6 +860,7 @@ function openSubproject(parentKey,subId){
   pd.querySelector('.pd-close').focus({preventScroll:true});
 }
 function openProject(key,from){
+  closeMobileNav();
   const p=PROJECTS[key];if(!p)return;openKey=key;openSub=null;pd.classList.remove('is-sub');lastFocus=from||lastFocus;
   pd.querySelector('.pd-close').textContent='← Back to projects';
   const nk=ORDER[(ORDER.indexOf(key)+1)%ORDER.length];

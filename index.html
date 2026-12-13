@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jaisree Ravi — Architecture Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="font" type="font/woff" href="assets/fonts/Gagalin-Regular.woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="loader" aria-hidden="true">
@@ -23,7 +23,11 @@
     <a href="#home" class="active">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
   <a class="cta" href="#contact">Get in touch <i>→</i></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav"><i></i><i></i></button>
 </header>
+<nav class="mnav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="#home" class="active">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
 
 <section id="home" class="hero">
   <div class="hero-stage">
@@ -118,6 +122,6 @@
 <div class="pd" aria-hidden="true"><button class="pd-close" aria-label="Close">← Back to projects</button><div class="pd-body"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="vid-sharp" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.22 0 -0.22 1.88 -0.22 0 -0.22 0" preserveAlpha="true"/></filter></defs></svg>
 <script src="data.js?v=7"></script>
-<script src="main.js?v=8"></script>
+<script src="main.js?v=9"></script>
 </body>
 </html>
