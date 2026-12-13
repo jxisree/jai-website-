@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jaisree Ravi — Architecture Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="font" type="font/woff" href="assets/fonts/Gagalin-Regular.woff" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="loader" aria-hidden="true">
@@ -23,18 +26,30 @@
 </header>
 
 <section id="home" class="hero">
-  <div class="bg" data-parallax="0.25"></div>
-  <div class="veil"></div>
-  <div class="hero-copy">
-    <p class="eyebrow reveal">ARCHITECTURE STUDENT — DESIGNER — DREAMER</p>
-    <h1><span class="line"><em>Spaces</em></span><span class="line"><em>That <i>Inspire</i></em></span></h1>
-    <p class="lead reveal">Designing meaningful spaces that connect people, culture and nature.</p>
+  <div class="hero-stage">
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide" style="background-image:url(assets/hero/01.jpg)"></div>
+      <div class="hero-slide" style="background-image:url(assets/hero/02.jpg)"></div>
+      <div class="hero-slide" style="background-image:url(assets/hero/08.jpg?v=2)"></div>
+      <div class="hero-slide" style="background-image:url(assets/hero/03.jpg)"></div>
+      <div class="hero-slide" style="background-image:url(assets/hero/04.jpg?v=3)"></div>
+      <div class="hero-slide" style="background-image:url(assets/hero/05.jpg)"></div>
+      <div class="hero-slide" style="background-image:url(assets/hero/06.jpg?v=2)"></div>
+      <div class="hero-slide" style="background-image:url(assets/hero/07.jpg)"></div>
+    </div>
+    <div class="veil"></div>
+    <div class="hero-copy">
+      <p class="eyebrow reveal">ARCHITECTURE STUDENT · DESIGNER · CREATIVE THINKER</p>
+      <h1><span class="line"><em>Designing Beyond</em></span><span class="line"><em><i>The Ordinary.</i></em></span></h1>
+      <p class="lead reveal">A continuous exploration of architecture, creativity and the art of shaping experiences.</p>
+    </div>
+    <div class="cards">
+      <div class="card feat reveal"><small>FEATURED PROJECT</small><h3>Industry Project</h3><p>Year 3 Project (2026)</p><a href="#projects" data-open="industry">View Project →</a></div>
+      <div class="right-col"><div class="btns reveal"><a class="dark" href="#projects">Explore My Work <i>→</i></a><a class="ghost" href="#about">About Me <i>↗</i></a></div><div class="card stats reveal"><a href="#projects"><b data-count="8">0</b><span>Projects</span></a><a href="#projects"><b data-count="3">0</b><span>Years of Study</span></a><a href="#projects" data-open="internship"><b data-count="1">0</b><span>Internship</span></a></div></div>
+    </div>
+    <div class="hero-prog" aria-hidden="true"><span class="hero-num">01</span><div class="hero-bar"><i></i></div><span class="hero-tot">08</span></div>
+    <div class="scroll">Scroll</div>
   </div>
-  <div class="cards">
-    <div class="card feat reveal"><small>FEATURED PROJECT</small><h3>Industry Project</h3><p>Year 3 Project (2026)</p><a href="#projects" data-open="industry">View Project →</a></div>
-    <div class="right-col"><div class="btns reveal"><a class="dark" href="#projects">Explore My Work <i>→</i></a><a class="ghost" href="#about">About Me <i>↗</i></a></div><div class="card stats reveal"><a href="#projects"><b data-count="7">0</b><span>Projects</span></a><a href="#projects"><b data-count="3">0</b><span>Years of Study</span></a><a href="#projects" data-open="internship"><b data-count="1">0</b><span>Internship</span></a></div></div>
-  </div>
-  <div class="scroll">Scroll</div>
 </section>
 
 <section id="projects" class="projects">
@@ -47,14 +62,15 @@
 </section>
 
 <section id="skills" class="skills">
+  <div class="wave" role="img" aria-label="Jaisree waving"></div>
   <h2 class="reveal">Skills &amp; Principles</h2>
   <div class="princ">
-    <div class="reveal"><h3>Sustainable Design</h3><p>Designing with resilience, environmental responsibility, and long-term performance in mind.</p></div>
-    <div class="reveal"><h3>Human-Centred Spaces</h3><p>Creating welcoming, functional environments that enhance everyday experiences.</p></div>
-    <div class="reveal"><h3>Storytelling Through Design</h3><p>Every project tells a unique story, connecting people, place and purpose.</p></div>
+    <div class="reveal"><h3>01 — Human-Centred Design</h3><p>Designing around people, their lifestyles and everyday experiences. Every space should feel intuitive, comfortable and meaningful.</p><small>PEOPLE · COMFORT · EXPERIENCE</small></div>
+    <div class="reveal"><h3>02 — Harmony with Nature</h3><p>Bringing architecture closer to nature through natural materials, greenery, daylight and thoughtful indoor-outdoor connections.</p><small>NATURE · SUSTAINABILITY · CONNECTION</small></div>
+    <div class="reveal"><h3>03 — Purposeful Creativity</h3><p>Exploring innovative forms, materials and spatial arrangements while ensuring every design decision serves a purpose.</p><small>INNOVATION · FUNCTION · AESTHETICS</small></div>
   </div>
   <h2 class="reveal sub">Software</h2>
-  <ul class="logos"><li class="reveal" style="transition-delay:0ms"><img src="assets/logos/autocad.png" alt="AutoCAD"><span>AutoCAD</span></li><li class="reveal" style="transition-delay:60ms"><img src="assets/logos/rhino.png" alt="Rhino"><span>Rhino</span></li><li class="reveal" style="transition-delay:120ms"><img src="assets/logos/revit.png" alt="Revit"><span>Revit</span></li><li class="reveal" style="transition-delay:180ms"><img src="assets/logos/enscape.png" alt="Enscape"><span>Enscape</span></li><li class="reveal" style="transition-delay:240ms"><img src="assets/logos/twinmotion.png" alt="Twinmotion"><span>Twinmotion</span></li><li class="reveal" style="transition-delay:300ms"><img src="assets/logos/d5render.png" alt="D5 Render"><span>D5 Render</span></li><li class="reveal" style="transition-delay:360ms"><img src="assets/logos/photoshop.png" alt="Photoshop"><span>Photoshop</span></li><li class="reveal" style="transition-delay:420ms"><img src="assets/logos/indesign.png" alt="InDesign"><span>InDesign</span></li><li class="reveal" style="transition-delay:480ms"><img src="assets/logos/illustrator.png" alt="Illustrator"><span>Illustrator</span></li><li class="reveal" style="transition-delay:540ms"><img src="assets/logos/sketchup.png" alt="SketchUp"><span>SketchUp</span></li></ul>
+  <ul class="logos"><li class="reveal" style="transition-delay:0ms"><img src="assets/logos/autocad.png" alt="AutoCAD"></li><li class="reveal" style="transition-delay:60ms"><img src="assets/logos/rhino.png" alt="Rhino"></li><li class="reveal" style="transition-delay:120ms"><img src="assets/logos/revit.png" alt="Revit"></li><li class="reveal" style="transition-delay:180ms"><img src="assets/logos/enscape.png" alt="Enscape"></li><li class="reveal" style="transition-delay:240ms"><img src="assets/logos/twinmotion.png" alt="Twinmotion"></li><li class="reveal" style="transition-delay:300ms"><img src="assets/logos/d5render.png" alt="D5 Render"></li><li class="reveal" style="transition-delay:360ms"><img src="assets/logos/photoshop.png" alt="Photoshop"></li><li class="reveal" style="transition-delay:420ms"><img src="assets/logos/indesign.png" alt="InDesign"></li><li class="reveal" style="transition-delay:480ms"><img src="assets/logos/illustrator.png" alt="Illustrator"></li><li class="reveal" style="transition-delay:540ms"><img src="assets/logos/sketchup.png" alt="SketchUp"></li></ul>
   <div class="marquee"><div>Sustainable Thinking • Context-Driven Design • Human-Centred Spaces • Creative Problem Solving • Sustainable Thinking • Context-Driven Design • Human-Centred Spaces • Creative Problem Solving • Sustainable Thinking • Context-Driven Design • Human-Centred Spaces • Creative Problem Solving • </div><div>Sustainable Thinking • Context-Driven Design • Human-Centred Spaces • Creative Problem Solving • Sustainable Thinking • Context-Driven Design • Human-Centred Spaces • Creative Problem Solving • Sustainable Thinking • Context-Driven Design • Human-Centred Spaces • Creative Problem Solving • </div></div>
   <div class="marquee rev"><div>Continuous Learning • Nature Integrated • Storytelling Through Design • Meaningful Spaces • Continuous Learning • Nature Integrated • Storytelling Through Design • Meaningful Spaces • Continuous Learning • Nature Integrated • Storytelling Through Design • Meaningful Spaces • </div><div>Continuous Learning • Nature Integrated • Storytelling Through Design • Meaningful Spaces • Continuous Learning • Nature Integrated • Storytelling Through Design • Meaningful Spaces • Continuous Learning • Nature Integrated • Storytelling Through Design • Meaningful Spaces • </div></div>
 </section>
@@ -100,7 +116,8 @@
   </form>
 </section>
 <div class="pd" aria-hidden="true"><button class="pd-close" aria-label="Close">← Back to projects</button><div class="pd-body"></div></div>
-<script src="data.js"></script>
-<script src="main.js"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="vid-sharp" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.22 0 -0.22 1.88 -0.22 0 -0.22 0" preserveAlpha="true"/></filter></defs></svg>
+<script src="data.js?v=7"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>
