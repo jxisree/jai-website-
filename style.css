@@ -683,6 +683,7 @@ a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
   /* Sections */
   section:not(.hero){padding:72px 5vw}
   section.skills:not(.hero){padding-left:5vw;padding-right:5vw}
+  .wave{display:block;position:relative;right:auto;bottom:auto;margin:0 auto 20px;width:140px;height:243px;background-size:3360px 100%;animation:wave-sm 2.4s steps(24) infinite}
   h2{margin-bottom:32px;font-size:clamp(1.85rem,7.2vw,3rem)}
   .princ{gap:28px;margin-bottom:48px}
   .sub{font-size:1.55rem;margin-bottom:24px}
@@ -785,3 +786,10 @@ a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
   .proj:hover .ph,.zig-media:hover img,.sub-row:hover .sub-img img,.mat-card:hover .mat-swatch{transform:none}
   .zig-zoom{opacity:.9}
 }
+
+@keyframes wave-sm{to{background-position:-3360px 0}}
+@keyframes wave-xs{to{background-position:-2880px 0}}
+@media(max-width:480px){
+  .wave{width:120px;height:208px;background-size:2880px 100%;animation:wave-xs 2.4s steps(24) infinite}
+}
+@media(prefers-reduced-motion:reduce){.wave{animation:none}}
