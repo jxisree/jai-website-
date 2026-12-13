@@ -17,10 +17,10 @@ a{color:inherit;text-decoration:none}
 .cta i{background:#fff;color:#000;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease)}
 .cta:hover i{transform:translateX(4px) rotate(-45deg)}
 .hero{position:relative;height:640vh}
-.hero-stage{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden;background:#10181a}
-.hero-slides{position:absolute;inset:0;transform:scale(1.12);transition:transform 2.4s var(--ease)}
+.hero-stage{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;overflow:hidden;background:#10181a;contain:layout paint}
+.hero-slides{position:absolute;inset:0;transform:scale(1.08);transition:transform 1.8s var(--ease);will-change:transform}
 body.ready .hero-slides{transform:scale(1)}
-.hero-slide{position:absolute;inset:-5% 0;background:center/cover no-repeat;will-change:transform,opacity,filter}
+.hero-slide{position:absolute;inset:-4% 0;background:center/cover no-repeat;will-change:transform,opacity;backface-visibility:hidden;transform:translateZ(0)}
 .hero-slide:not(:first-child){opacity:0}
 .hero-prog{position:absolute;right:4vw;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;color:rgba(246,247,244,.82);font:500 .7rem/1 ui-monospace,Menlo,monospace;letter-spacing:.15em;pointer-events:none}
 .hero-bar{width:2px;height:96px;background:rgba(246,247,244,.24);border-radius:2px;overflow:hidden}
@@ -636,6 +636,18 @@ html,body{overflow-x:clip;-webkit-text-size-adjust:100%}
 a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
 .nav-toggle,.mnav{display:none}
 .hero-stage{height:100vh;height:100dvh}
+
+@media(max-height:760px) and (min-width:901px){
+  .hero-copy{top:14vh}
+  .eyebrow{margin-bottom:14px}
+  .hero h1{font-size:clamp(2.3rem,5vw,4.2rem)}
+  .lead{margin:14px 0}
+  .cards{bottom:3vh}
+  .card{padding:20px 28px;border-radius:28px}
+  .right-col{gap:12px}
+  .right-col .stats{padding:16px 28px}
+  .right-col .btns a{padding:14px 22px}
+}
 
 @media(max-width:1024px){
   .hero-stage{min-height:0}
