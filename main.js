@@ -486,7 +486,7 @@ function showcase(title,srcs,alt,caps={},desc='',isDraw=false,video=null,mediaVi
         <span class="zig-num">${vnum}</span>
         <h4>${video.title||'Full Process Video'}</h4>
         <p>${video.caption||''}</p>
-        <a class="zig-yt-btn" href="${escAttr(video.url)}" target="_blank" rel="noopener noreferrer">Watch on YouTube <i>↗</i></a>
+        <a class="zig-yt-btn" href="${escAttr(video.url)}" target="_blank" rel="noopener noreferrer">Watch on YouTube <i class="ico-ne" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></i></a>
       </div>
     </article>`);
   }
@@ -811,7 +811,7 @@ function bindAalayamMaterials(container){
       <p>${m.desc}</p>
       <div class="mat-where"><small>Used in Aalayam</small><div>${m.where.map(w=>`<span>${w}</span>`).join('')}</div></div>
       <div class="mat-stats">${m.stats.map(([lbl,val])=>`<div class="mat-stat"><div><span>${lbl}</span><b>${val}%</b></div><i style="--v:${val}%"></i></div>`).join('')}</div>
-      <div class="mat-links">${m.links.map(([lbl,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${lbl} <i>↗</i></a>`).join('')}</div>`;
+      <div class="mat-links">${m.links.map(([lbl,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${lbl} <i class="ico-ne" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></i></a>`).join('')}</div>`;
   };
   cards.forEach(c=>c.addEventListener('click',()=>renderDetail(c.dataset.matId)));
   studio.querySelectorAll('[data-mat-cat]').forEach(btn=>btn.addEventListener('click',()=>{

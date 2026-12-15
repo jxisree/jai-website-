@@ -817,3 +817,4 @@ a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
   .wave{width:120px;height:208px;background-size:2880px 100%;animation:wave-xs 2.4s steps(24) infinite}
 }
 @media(prefers-reduced-motion:reduce){.wave{animation:none}}
+.ico-ne{display:inline-flex;align-items:center;justify-content:center;line-height:0;flex:none}
