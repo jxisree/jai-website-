@@ -924,3 +924,20 @@ a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
   .right-col .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 16px}
 }
 @media(hover:none){.th-fig:hover img{transform:none}}
+
+/* Standalone thesis.html page bar & layout */
+body.thesis-page{background:#f7f4ef}
+.th-bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(max(12px,env(safe-area-inset-top))) 6vw 12px;background:rgba(247,244,239,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(26,61,71,.12)}
+.th-back{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:30px;background:#fff;border:1px solid rgba(26,61,71,.2);color:var(--t1);font:600 .84rem/1 var(--font);transition:background .25s,color .25s,border-color .25s}
+.th-back i{font-style:normal;transition:transform .25s var(--ease)}
+.th-back:hover{background:var(--accent);color:var(--frost);border-color:var(--accent)}
+.th-back:hover i{transform:translateX(-3px)}
+.th-bar-right{display:flex;align-items:center;gap:8px}
+.th-standalone{padding:clamp(48px,7vw,88px) 6vw clamp(72px,9vw,112px);border:0}
+.th-head h1{font:800 clamp(1.9rem,4.2vw,3.35rem)/1.12 var(--font);letter-spacing:-.02em;margin-bottom:18px;color:var(--t1);max-width:24ch}
+@media(max-width:640px){
+  .th-bar{padding:calc(max(10px,env(safe-area-inset-top))) 4vw 10px}
+  .th-back{padding:9px 14px;font-size:.78rem;gap:6px}
+  .th-bar-right .th-pdf,.th-bar-right .th-dl{padding:9px 13px;font-size:.76rem;flex:none}
+  .th-standalone{padding:36px 5vw 64px}
+}

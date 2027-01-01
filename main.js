@@ -921,7 +921,6 @@ function closeProject(restoreFocus=true){
   document.body.classList.remove('lock');const i=ORDER.indexOf(openKey);openKey=null;go(i);
   restoreFocus&&lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});
 }
-const thSec=document.getElementById('thesis');if(thSec)bindZoomables(thSec);
 pd.querySelector('.pd-close').addEventListener('click',()=>closeProject());
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openProject(el.dataset.open,el)}));
 
