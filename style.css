@@ -827,11 +827,11 @@ a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
 .th-actions{display:flex;flex-wrap:wrap;gap:10px}
 .th-pdf,.th-dl{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:30px;font:600 .86rem/1 var(--font);transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s}
 .th-pdf:hover{transform:translateY(-2px)}
-.th-head h2{font:800 clamp(1.9rem,4.2vw,3.35rem)/1.12 var(--font);letter-spacing:-.02em;margin-bottom:18px;color:var(--t1);max-width:24ch}
+.th-head h2,.th-head h1{font:800 clamp(1.9rem,4.2vw,3.2rem)/1.14 var(--font);letter-spacing:-.02em;margin-bottom:18px;color:var(--t1);max-width:none}
 .th-sub{font:600 clamp(1.08rem,2vw,1.42rem)/1.45 var(--font);font-style:italic;color:var(--accent);margin-bottom:44px;padding-left:18px;border-left:3px solid var(--accent)}
 
-.th-prose{max-width:74ch;margin:0 0 36px}
-.th-prose p{color:var(--t2);font-size:1.02rem;line-height:1.82;margin-bottom:18px}
+.th-prose{max-width:none;margin:0 0 36px}
+.th-prose p{color:var(--t2);font-size:1.02rem;line-height:1.82;margin-bottom:18px;text-align:justify}
 .th-prose p:last-child{margin-bottom:0}
 .th-prose strong{color:var(--t1);font-weight:700}
 
@@ -877,7 +877,7 @@ a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
 .th-sec-head{margin-bottom:26px}
 .th-sec-head small{display:block;font:700 .68rem/1 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .th-sec-head h3{font:700 clamp(1.5rem,3vw,2.2rem)/1.15 var(--font);color:var(--t1)}
-.th-sec-lead{margin-top:10px;color:var(--t2);font-size:.98rem;line-height:1.65;max-width:64ch}
+.th-sec-lead{margin-top:10px;color:var(--t2);font-size:.98rem;line-height:1.65;max-width:none}
 
 /* Field observation comparison */
 .th-compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px}
@@ -934,10 +934,10 @@ body.thesis-page{background:#f7f4ef}
 .th-back:hover i{transform:translateX(-3px)}
 .th-bar-right{display:flex;align-items:center;gap:8px}
 .th-standalone{padding:clamp(48px,7vw,88px) 6vw clamp(72px,9vw,112px);border:0}
-.th-head h1{font:800 clamp(1.9rem,4.2vw,3.35rem)/1.12 var(--font);letter-spacing:-.02em;margin-bottom:18px;color:var(--t1);max-width:24ch}
 @media(max-width:640px){
   .th-bar{padding:calc(max(10px,env(safe-area-inset-top))) 4vw 10px}
   .th-back{padding:9px 14px;font-size:.78rem;gap:6px}
   .th-bar-right .th-pdf,.th-bar-right .th-dl{padding:9px 13px;font-size:.76rem;flex:none}
   .th-standalone{padding:36px 5vw 64px}
+  .th-prose p{text-align:left}
 }
